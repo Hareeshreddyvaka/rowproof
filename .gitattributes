@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Keep the bundled third-party license texts byte-identical across builds.
+public/THIRD-PARTY-NOTICES.txt -text

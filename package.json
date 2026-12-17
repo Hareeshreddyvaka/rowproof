@@ -1,0 +1,40 @@
+{
+  "name": "rowproof",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "aws:login": "node scripts/aws.mjs login",
+    "aws:status": "node scripts/aws.mjs status",
+    "test:run": "vitest run",
+    "check:browser": "node checks/browser.mjs",
+    "check:compat": "node checks/compatibility.mjs",
+    "check:release": "node checks/release.mjs",
+    "check:live": "node checks/live.mjs",
+    "verify": "npm run test:run && npm run build && npm run check:release && npm run check:browser && npm run check:compat"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "three": "^0.183.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.183.1",
+    "@vitejs/plugin-react": "^5.1.4",
+    "playwright": "^1.59.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "4.1.12"
+  }
+}

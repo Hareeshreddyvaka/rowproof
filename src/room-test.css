@@ -1,0 +1,240 @@
+.dialog.test-dialog {
+  --rt-line: #343538;
+  --rt-muted: #a9aaae;
+  --rt-accent: #ff703d;
+  width: min(550px, calc(100vw - 28px));
+  height: auto;
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--rt-line);
+  border-radius: 20px;
+  background: #17181a;
+  color: #fcfcfd;
+  box-shadow: 0 20px 100px #0009;
+  font-size: 14px;
+  text-align: left;
+  overscroll-behavior: contain;
+}
+
+.test-dialog :is(h2, p, ol, fieldset, legend) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.test-dialog button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.3;
+  transition: background-color .14s, border-color .14s;
+}
+
+.test-dialog :is(button, input):focus-visible {
+  outline: 2px solid #ff9974;
+  outline-offset: 2px;
+}
+
+.test-dialog button:disabled { opacity: .48; cursor: not-allowed; }
+.test-dialog .rt-btn { min-height: 41px; padding: 0 15px; border: 1px solid #414246; white-space: nowrap; }
+.test-dialog .rt-icon { flex: none; width: 36px; height: 36px; color: #c4c5c8; }
+.test-dialog button:hover:enabled { background-color: #303134; }
+.test-dialog .rt-primary { background: var(--rt-accent); border-color: transparent; color: #1a120f; font-weight: 650; }
+.test-dialog .rt-primary:hover:enabled { background: #ff885e; }
+
+.test-dialog .rt-content {
+  display: grid;
+  gap: 19px;
+  padding: 24px;
+}
+
+.test-dialog :is(.rt-top, .rt-people, .rt-footer, .rt-entry, .rt-stage-actions) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.test-dialog .rt-top > div { min-width: 0; flex: 1; }
+.test-dialog .rt-top h2 { color: inherit; font-size: 20px; font-weight: 620; letter-spacing: -.035em; line-height: 1.25; }
+.test-dialog .rt-top p { margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.test-dialog .rt-top p, .test-dialog .rt-note, .test-dialog .rt-footer > span, .test-dialog .rt-hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--rt-muted);
+}
+.test-dialog .rt-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #ff703d16;
+  color: var(--rt-accent);
+}
+.test-dialog .rt-lead { font-size: 14px; line-height: 1.55; color: #dcddde; }
+
+.test-dialog :is(.rt-sizes, .rt-result) {
+  display: flex;
+  align-items: stretch;
+  background: #202124;
+  border: 1px solid var(--rt-line);
+  border-radius: 13px;
+  padding: 14px 0;
+}
+
+.test-dialog :is(.rt-sizes, .rt-result) div { flex: 1; display: grid; align-content: center; gap: 4px; padding: 0 16px; }
+.test-dialog :is(.rt-sizes, .rt-result) div + div { border-left: 1px solid #3c3d40; }
+.test-dialog :is(.rt-sizes, .rt-result) span { font-size: 12px; color: var(--rt-muted); line-height: 1.45; }
+.test-dialog :is(.rt-sizes strong, .rt-result b) { font-weight: 600; line-height: 1.2; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.test-dialog .rt-sizes strong { font-size: 25px; }
+.test-dialog .rt-result b { font-size: 16px; }
+.test-dialog :is(.rt-sizes, .rt-result) div:last-child > :last-child { color: #ff9168; }
+
+.test-dialog .rt-rows {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+.test-dialog .rt-rows legend { font-weight: 550; font-size: 13px; margin-bottom: 10px; }
+.test-dialog .rt-rows button { flex: 1; height: 38px; color: #c0c1c3; border: 1px solid var(--rt-line); }
+.test-dialog .rt-rows button[aria-pressed="true"] {
+  background-color: #ff703d12;
+  color: #ff946e;
+  border-color: #ff703d80;
+}
+.test-dialog .rt-guide { display: grid; gap: 10px; list-style: none; counter-reset: instructions; }
+.test-dialog .rt-guide li {
+  display: grid;
+  grid-template-columns: 21px 1fr;
+  align-items: baseline;
+  gap: 10px;
+  counter-increment: instructions;
+  color: #cdced0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.test-dialog .rt-guide li::before {
+  content: counter(instructions);
+  font-size: 11px;
+  line-height: 21px;
+  text-align: center;
+  border-radius: 50%;
+  background: #2b2d30;
+  color: #f9fafb;
+  font-variant-numeric: tabular-nums;
+}
+.test-dialog .rt-warning { color: #ffae96; font-size: 13px; }
+.test-dialog .rt-footer {
+  border-top: 1px solid var(--rt-line);
+  padding-top: 18px;
+  justify-content: space-between;
+}
+.test-dialog .rt-people { font-weight: 550; justify-content: space-between; font-size: 13px; }
+.test-dialog input {
+  margin: 0;
+  padding: 0 5px;
+  width: 61px;
+  height: 35px;
+  border-radius: 7px;
+  border: 1px solid #434446;
+  background: #111214;
+  font: inherit;
+  font-size: 15px;
+  color: #fff;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.test-dialog input[aria-invalid="true"] { border-color: #ff9470; }
+.test-dialog .rt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.test-dialog .rt-entry { gap: 8px; font-variant-numeric: tabular-nums; }
+.test-dialog .rt-entry span { color: var(--rt-muted); font-size: 11px; }
+.test-dialog .rt-entry b { font-size: 15px; font-weight: 540; letter-spacing: .065em; }
+.test-dialog .rt-entry input { margin-left: auto; }
+.test-dialog .rt-hint { padding: 11px 14px; background: #222326; border-radius: 10px; }
+
+/* A 16:9 projection surface keeps the requested height relative to the active image. */
+.dialog.test-dialog:has(.rt-stage) {
+  width: 100vw;
+  height: 100dvh;
+  max-height: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+  overflow: hidden;
+}
+.test-dialog .rt-stage {
+  width: min(100vw, 177.777778dvh);
+  aspect-ratio: 16 / 9;
+  background: #0e1116;
+  color: #fff;
+  position: relative;
+  outline: 0;
+  container-type: inline-size;
+  text-align: center;
+}
+.test-dialog .rt-code { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.test-dialog .rt-round {
+  position: absolute;
+  top: 6%;
+  left: 4%;
+  color: #ff9467;
+  font-size: max(12px, 1.4cqw);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.test-dialog .rt-stage-actions { position: absolute; top: 4%; right: 3%; gap: 4px; }
+.test-dialog .rt-stage h2 { font-size: max(15px, 2.7cqw); font-weight: 550; letter-spacing: -.025em; }
+.test-dialog .rt-stage > h2 { position: absolute; top: 18%; width: 100%; }
+.test-dialog .rt-collected { display: grid; gap: 1.5cqw; justify-items: center; align-content: center; width: 100%; height: 100%; }
+.test-dialog .rt-collected svg { color: var(--rt-accent); }
+.test-dialog .rt-collected p { color: #cbccce; font-size: max(12px, 1.5cqw); }
+.test-dialog .rt-controls {
+  position: absolute;
+  bottom: 6%;
+  right: 4%;
+  left: 4%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.test-dialog .rt-controls span { font-size: 12px; }
+.test-dialog .rt-controls .rt-btn { background-color: #ffffff10; }
+
+@media (max-width: 505px) {
+  .test-dialog .rt-content { padding: 18px; gap: 15px; }
+  .test-dialog .rt-grid { gap: 8px 15px; }
+  .test-dialog .rt-entry { gap: 5px; }
+  .test-dialog .rt-entry input { width: 52px; }
+  .test-dialog .rt-entry b { font-size: 13px; letter-spacing: .03em; }
+  .test-dialog .rt-footer { gap: 6px; }
+  .test-dialog .rt-btn { padding-inline: 10px; }
+  .test-dialog .rt-result div { padding-inline: 8px; }
+  .test-dialog .rt-result span { font-size: 11px; }
+  .test-dialog .rt-result b { font-size: 14px; }
+  .test-dialog .rt-stage-actions { top: 0; }
+  .test-dialog .rt-stage > h2 { top: 20%; }
+  .test-dialog .rt-collected svg { display: none; }
+  .test-dialog .rt-controls { bottom: 2%; }
+}
+@media (max-width: 370px) {
+  .test-dialog .rt-grid { grid-template-columns: 1fr; }
+  .test-dialog .rt-footer { flex-wrap: wrap; }
+}

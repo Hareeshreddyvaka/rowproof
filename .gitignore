@@ -1,0 +1,49 @@
+# Dependencies, build output and tooling caches
+node_modules/
+build/
+dist/
+.vite/
+.cache/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+blob-report/
+*.log
+
+# Local credentials and deployment state
+.env*
+!.env.example
+.secrets/
+.aws/
+.amplify/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Machine-specific workspace files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+.agents/
+.codex/
+.local/
+graphify-out/
+/AGENTS.md
+/Sign-in-to-AWS.cmd
+/SPRINT_REPORT.md
+/SETUP.md
+
+# Private research, audience results and release archives
+/output/
+/competition/*
+!/competition/AMPLIFY-SKILL.md
+/rowproof-room-test*.csv
+/RowProof-close-up*.png
+/RowProof-slide*.png
+/RowProof-Amplify-*.zip*
