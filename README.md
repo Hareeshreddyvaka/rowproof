@@ -10,7 +10,17 @@
 
 1. Open the [live demo](https://rowproof.amplify.app). Look for the **workshop code** at the bottom left of the sample slide.
 2. Switch between **Front** and **Back**. The inspector compares the same digits with the size target for each row. Drag the scene to look around, or focus it and use the arrow keys. **Home** resets the camera.
-3. From **Back**, choose **Create close-up**, then **Download close-up**. Add the PNG after the original slide so the audience keeps the context.
+3. From **Back**, choose **Create close-up** and **Compare slides**. Drag the divider to see how the workshop code changes from **1.85%** to **5.97%** of slide height against the **3%** target.
+4. Close the comparison and choose **Download close-up**. Add the PNG after the original slide so the audience keeps the context.
+
+<details>
+<summary>See the before-and-after comparison</summary>
+
+![The workshop code on the original slide and the enlarged detail separated by a draggable divider.](media/comparison.png)
+
+Drag with a mouse or touch, or focus the slider and use the arrow keys. **Home** shows the full close-up and **End** shows the original. **Split** centers the divider. The divider never appears in the exported PNG.
+
+</details>
 
 ## Check your own presentation
 
@@ -69,7 +79,7 @@ The full check runs unit tests, TypeScript, the production build, release file c
 | Command | What it checks |
 | --- | --- |
 | `npm run check:release` | Amplify configuration, expected public files, asset references and common credential patterns |
-| `npm run check:browser` | Chromium 3D rendering, PNG and CSV downloads, room links, mobile layout, privacy and fallback behavior |
+| `npm run check:browser` | Chromium 3D rendering, comparison by mouse, touch and keyboard, PNG and CSV downloads, room links, mobile layout, privacy and fallback behavior |
 | `npm run check:compat` | Firefox and WebKit image import, room validation, keyboard controls and layout |
 | `npm run check:live -- https://rowproof.amplify.app` | Signed-out smoke test against the deployed app using the built-in sample |
 

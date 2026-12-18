@@ -1,7 +1,7 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, memo, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  Box, CheckCircle2, ChevronDown, CircleHelp, Download, Expand, Focus, Info, Maximize,
+  Box, CheckCircle2, ChevronDown, CircleHelp, Columns2, Download, Expand, Focus, Info, Maximize,
   Minimize, Mouse, MoveHorizontal, Presentation, RotateCcw, ScanLine, Share2, SlidersHorizontal,
   TriangleAlert, Upload, X, Armchair, Ruler, MonitorPlay, ArrowLeft, Image as ImageIcon,
 } from 'lucide-react'
@@ -11,16 +11,18 @@ import { downloadCanvas, makeCloseUp, type Slide } from './slides'
 import { Help, Modal, RoomForm, Sharing } from './Dialogs'
 import { SlideEditor } from './SlideEditor'
 import { FlatPreview, Preview } from './SlidePreview'
+import { SlideComparison } from './SlideComparison'
 import { RoomTest } from './RoomTest'
 import '@fontsource-variable/inter'
 import './style.css'
 
 // Keep editing and export available even if a cached page requests a retired 3D bundle.
-const RoomView=lazy<typeof import('./RoomView').default>(()=>
+// Opening a dialog leaves the camera and screen unchanged. Avoid a new WebGL draw.
+const RoomView=memo(lazy<typeof import('./RoomView').default>(()=>
   import('./RoomView').catch(()=>({default:FlatPreview}))
-)
+))
 const sample=example()
-type Panel='Room setup'|'Room test'|'How it works'|'Share room'|'Upload slide'|'Edit measurement'|'Slide preview'
+type Panel='Room setup'|'Room test'|'How it works'|'Share room'|'Upload slide'|'Edit measurement'|'Slide preview'|'Compare slides'
 
 function Simulator(){
   const [room,setRoom]=useState<Room>(()=>parseRoom(location.hash)??presets[0])
@@ -55,6 +57,7 @@ function Simulator(){
     }
     const change=()=>{
       const next=parseRoom(location.hash)
+      setPanel(undefined)
       setInvalid(!!location.hash&&!next)
       setRoom(next??presets[0]);setZoom(false);setRow(2)
     }
@@ -138,14 +141,18 @@ function Simulator(){
           <button className="minor measure" onClick={()=>setPanel('Edit measurement')}><MoveHorizontal/>{slide.glyphPx} px {zoom?'source ':''}measurement <span>Edit</span></button>
         </div>
         <div className="actions">
-          {zoom&&<button className="compare" onClick={()=>setZoom(false)}><ArrowLeft/>View original</button>}
+          {zoom&&<div className="slide-views">
+            <button className="compare" onClick={()=>setZoom(false)}><ArrowLeft/>View original</button>
+            <button className="compare" onClick={()=>setPanel('Compare slides')}><Columns2/>Compare slides</button>
+          </div>}
           {!zoom&&!pass?<button className="action" onClick={()=>{setZoom(true);setReset(n=>n+1)}}><Focus/>Create close-up</button>:
             <button className="action" onClick={()=>downloadCanvas(image.canvas,zoom?'RowProof-close-up.png':'RowProof-slide.png')}><Download/>{zoom?'Download close-up':'Download slide'}</button>}
           <div className="private"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 1 1 8 0v2"/></svg>Slides stay on your device</div>
         </div>
       </aside>
     </main>
-    {panel&&<Modal title={panel} close={close} cls={panel==='Room test'?'test-dialog':panel==='Slide preview'?'large-dialog':panel==='Upload slide'||panel==='Edit measurement'?'editor-dialog':''}>
+    {panel&&<Modal title={panel} close={close} cls={panel==='Compare slides'?'comparison-dialog':panel==='Room test'?'test-dialog':panel==='Slide preview'?'large-dialog':panel==='Upload slide'||panel==='Edit measurement'?'editor-dialog':''}>
+      {panel==='Compare slides'&&<SlideComparison original={slide.canvas} closeUp={image.canvas} before={base} after={value} target={target} row={rows[row]} close={close}/>}
       {panel==='Room setup'&&<RoomForm room={room} apply={applyRoom} close={close}/>}
       {panel==='Room test'&&<RoomTest room={room} startRow={row} basePercent={base} onClose={close}/>}
       {panel==='Share room'&&<Sharing room={room} close={close}/>}

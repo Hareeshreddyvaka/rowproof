@@ -67,9 +67,12 @@ export function Help({close}:Base){
     <Heading title="How RowProof works" close={close}/>
     <h3>1. Set the room</h3><p>Choose a preset or enter the active image height and distances in metres. Try the front, middle and back rows. Drag to look around, or use the arrow keys and Home.</p>
     <h3>2. Check one detail</h3><p>Upload a PNG, JPEG or WebP slide. Mark a region and measure a capital letter or digit. The sample checks the digits in the workshop code.</p>
-    <h3>3. Make a close-up</h3><p>We compare the letter’s height as a percentage of the image with the target for that row. Export an enlarged crop as an extra slide, keeping the original for context.</p>
+    <h3>3. Make a close-up</h3><p>If the text falls below the row’s target, create a close-up. Choose Compare slides and drag the divider to check the change. Export the crop as an extra slide to keep the original for context.</p>
     <h3>4. Test with people</h3><p>The view is illustrative. The estimate uses the basic viewing bands and cannot predict individual vision, glare or contrast. Project the room test for a real comparison.</p>
     <a href="https://www.avixa.org/resources/display-image-size-calculators/learn-more-about-display-size" target="_blank" rel="noreferrer">AVIXA sizing reference <ArrowUpRight/></a>
+    <h3>Hosting costs</h3>
+    <p>RowProof runs on AWS Amplify Basic at $0 per month. On December 18, 2026, AWS showed no separate Amplify charge. December billing is provisional.</p>
+    <a href="https://github.com/Hareeshreddyvaka/rowproof/blob/main/HOSTING.md" target="_blank" rel="noreferrer">View usage and cost record <ArrowUpRight/></a>
     <button onClick={close} className="action"><Ruler/>Back to simulator</button>
   </section>
 }
