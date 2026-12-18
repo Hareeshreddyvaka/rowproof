@@ -4,6 +4,8 @@
 
 [**Open RowProof**](https://rowproof.amplify.app) · [Try a classroom](https://rowproof.amplify.app/#room=Classroom&h=1.5&rows=2%2C4.5%2C7.5) · [Run locally](#run-locally) · [Amplify skill evidence](competition/AMPLIFY-SKILL.md)
 
+**December 18 release** · The live demo includes a draggable before-and-after view. Choose **Create close-up → Compare slides**. The [deployed source and screenshot](https://github.com/Hareeshreddyvaka/rowproof/tree/01aa12d83118a284a2d7b39446379647666848c9#try-it-in-30-seconds) are on the [comparison branch](https://github.com/Hareeshreddyvaka/rowproof/tree/codex/slide-comparison). To run that version after cloning, use `git switch codex/slide-comparison` before `npm ci`.
+
 [![RowProof showing the Beyond the Horizon slide from 11 metres away. The workshop code falls below the 3% text-height target.](media/rowproof.png)](https://rowproof.amplify.app)
 
 ## Try it in 30 seconds
