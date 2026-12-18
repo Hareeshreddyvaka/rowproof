@@ -51,6 +51,12 @@ Open the URL printed by Vite. For a production build, run `npm run build` follow
 - **Audience test** · The [round generator and scorer](src/roomTestLogic.ts) balance digit frequencies across the two sizes. Only anonymous counts are entered.
 - **Hosting** · AWS Amplify Gen 3 serves a static Vite build. The production page uses local fonts and blocks background data connections. Room settings travel in the URL fragment.
 
+## Hosting cost
+
+The estimated hosting cost was **USD $0.00** as of December 18, 2026. Amplify Basic costs $0 per month. AWS reported $0.00 of CloudWatch usage charges and no separate Amplify charge. The December bill is pending.
+
+The [hosting record](HOSTING.md) includes the 24-hour traffic measurement, the separate $0.01 billing lookup and instructions for checking the final invoice. Reuse the [traffic script](scripts/hosting_usage.py) to record new periods without calling Cost Explorer.
+
 ## Verify a change
 
 ```sh

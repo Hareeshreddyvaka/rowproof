@@ -4,6 +4,7 @@ build/
 dist/
 .vite/
 .cache/
+__pycache__/
 *.tsbuildinfo
 coverage/
 test-results/
