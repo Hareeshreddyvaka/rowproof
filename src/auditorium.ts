@@ -2,6 +2,7 @@ import * as T from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import { surface, noise } from './art'
+import { rowCount, seatPosition, seatsPerRow, type Heatmap } from './heatmap'
 
 type Ctx = CanvasRenderingContext2D
 const PI = Math.PI
@@ -178,8 +179,8 @@ export function auditorium(scene:T.Scene) {
   }
   scene.add(new T.Mesh(mergeGeometries(batch),new T.MeshBasicMaterial({vertexColors:true})))
   batch.forEach(g=>g.dispose())
-  addChairs(scene)
-  return screen
+  const paintSeats=addChairs(scene)
+  return {screen,paintSeats}
 }
 
 function addChairs(scene:T.Scene){
@@ -190,6 +191,7 @@ function addChairs(scene:T.Scene){
   weave.wrapS=weave.wrapT=T.RepeatWrapping; weave.repeat.set(3,4)
   const mat=new T.MeshBasicMaterial({map:weave,vertexColors:true})
   const cushion:T.BufferGeometry[]=[]
+  const mapShading:number[]=[]
   function pad(w:number,h:number,d:number,x:number,y:number,z:number,r:number,base:string,light:string,back=false){
     const geo=new RoundedBoxGeometry(w,h,d,2,r)
     const vert=geo.attributes.position,normal=geo.attributes.normal
@@ -203,6 +205,10 @@ function addChairs(scene:T.Scene){
       const rgb=new T.Color(base).lerp(new T.Color(light),grad)
       rgb.multiplyScalar((.09+.91*pos**1.8)*(.84+.16*Math.cos(vx/w*5)))
       colors.push(rgb.r,rgb.g,rgb.b)
+      // Keep the upholstery highlights and dark armrests when applying row colors.
+      const fabric=w>.5
+      const shade=fabric ? (.14+.61*pos**1.6+.83*grad)*(.86+.14*Math.cos(vx/w*5)) : .018+.07*grad
+      mapShading.push(shade,shade,shade)
       if(back)vert.setXYZ(i,vx*(.94+.06*pos),vy-.038*(vx/w*2)**4,vz-.045*(vx/w*2)**2+vy*.124)
     }
     geo.setAttribute('color',new T.Float32BufferAttribute(colors,3))
@@ -220,15 +226,13 @@ function addChairs(scene:T.Scene){
   }
   const geo=mergeGeometries(cushion)
   cushion.forEach(g=>g.dispose())
-  const seats=new T.InstancedMesh(geo,mat,9*14)
+  const seats=new T.InstancedMesh(geo,mat,rowCount*seatsPerRow)
   const temp=new T.Object3D()
   let n=0
-  for(let row=0;row<9;row++){
-    for(let i=0;i<14;i++){
-      const off=i-6.5
-      const x=Math.sign(off)*(Math.abs(off)>3.5 ? 1.12 : .48)+off*.667
-      const z=3.56+row*1.05
-      temp.position.set(x,row*.157,z-.013*x*x)
+  for(let row=0;row<rowCount;row++){
+    for(let i=0;i<seatsPerRow;i++){
+      const {x,y,z}=seatPosition(row,i)
+      temp.position.set(x,y,z)
       temp.rotation.y=x*.026
       temp.updateMatrix()
       seats.setMatrixAt(n,temp.matrix)
@@ -237,4 +241,25 @@ function addChairs(scene:T.Scene){
     }
   }
   scene.add(seats)
+  const originalColors=geo.getAttribute('color').array.slice()
+  const neutral=new Float32Array(mapShading)
+  const lighting=seats.instanceColor!.array.slice()
+  let colored=false
+  return (map: Heatmap | undefined)=>{
+    // Reuse the buffers so toggling views never allocates another GPU mesh.
+    if(colored!==Boolean(map)){
+      colored=Boolean(map)
+      const color=geo.getAttribute('color')
+      color.array.set(map ? neutral : originalColors)
+      color.needsUpdate=true
+    }
+    if(map) {
+      for(const band of map.coverage.bands) {
+        const tint=new T.Color(band.pass?'#48e5b7':'#ff7955')
+        if(band.index===map.selected)tint.multiplyScalar(1.65)
+        for(let i=0;i<seatsPerRow;i++)seats.setColorAt(band.index*seatsPerRow+i,tint)
+      }
+    } else seats.instanceColor!.array.set(lighting)
+    seats.instanceColor!.needsUpdate=true
+  }
 }

@@ -49,7 +49,12 @@ async function check(engine, url) {
     await click('Measure letter')
     await page.getByLabel('Letter height').fill('25')
     await click('Apply slide')
+    await click('Seat heatmap')
+    await page.getByRole('button', { name: /Row 5, Middle/ }).click()
+    await page.getByText('Row 5 · Middle').waitFor()
+    assert.equal(await page.locator('.coverage-strip span').count(), 9)
     await click('Create close-up')
+    await click('Seat view')
     await page.getByRole('button', { name: 'Download close-up' }).waitFor()
     await click('Compare slides')
     const slider = page.getByRole('slider', { name: 'Slide comparison divider' })
@@ -65,7 +70,7 @@ async function check(engine, url) {
     await page.getByText('Round 2 / 8', { exact: true }).waitFor()
     await click('Close room test')
     assert.deepEqual(issues, [])
-    console.log('PASS', engine.name(), browser.version(), 'room validation, sharing, JPEG upload, close-up, keyboard and layout')
+    console.log('PASS', engine.name(), browser.version(), 'room validation, sharing, JPEG upload, heatmap, close-up, keyboard and layout')
   } finally {
     await browser.close()
   }

@@ -41,7 +41,14 @@ try {
   await page.locator('.seat-picker button').first().click()
   await visible('Meets target')
   await page.locator('.seat-picker button').last().click()
+  await click('Seat heatmap')
+  await visible('4 of 9')
+  await page.getByRole('button', { name: /Row 4, Estimated/ }).click()
+  await visible('Row 4 · Estimated')
+  await page.screenshot({ path: '.local/live-heatmap.png' })
   await click('Create close-up')
+  await visible('9 of 9')
+  await click('Seat view')
   await visible('Meets target')
   await click('Compare slides')
   const slider = page.getByRole('slider', { name: 'Slide comparison divider' })
@@ -70,7 +77,7 @@ try {
   await visible('Round 1 / 8')
   await click('Close room test')
   assert.deepEqual(errors, [])
-  console.log('PASS', url.origin, 'signed-out 3D, hosting note, rows, comparison, 1920x1080 PNG, shared link, mobile layout and room test')
+  console.log('PASS', url.origin, 'signed-out 3D, hosting note, rows, heatmap, comparison, 1920x1080 PNG, shared link, mobile layout and room test')
 } finally {
   await browser.close()
 }

@@ -4,14 +4,24 @@
 
 [**Open RowProof**](https://rowproof.amplify.app) · [Try a classroom](https://rowproof.amplify.app/#room=Classroom&h=1.5&rows=2%2C4.5%2C7.5) · [Run locally](#run-locally) · [Amplify skill evidence](competition/AMPLIFY-SKILL.md)
 
-[![RowProof showing the Beyond the Horizon slide from 11 metres away. The workshop code falls below the 3% text-height target.](media/rowproof.png)](https://rowproof.amplify.app)
+[![RowProof showing the 3D heatmap. The workshop code meets the size target in the first four rows of the lecture hall.](media/heatmap.png)](https://rowproof.amplify.app)
 
 ## Try it in 30 seconds
 
 1. Open the [live demo](https://rowproof.amplify.app). Look for the **workshop code** at the bottom left of the sample slide.
-2. Switch between **Front** and **Back**. The inspector compares the same digits with the size target for each row. Drag the scene to look around, or focus it and use the arrow keys. **Home** resets the camera.
-3. From **Back**, choose **Create close-up** and **Compare slides**. Drag the divider to see how the workshop code changes from **1.85%** to **5.97%** of slide height against the **3%** target.
-4. Close the comparison and choose **Download close-up**. Add the PNG after the original slide so the audience keeps the context.
+2. Choose **Heatmap**. The sample meets the target in **4 of 9 rows**. Select row 4, then row 5. The target jumps from 1.5% to 2% while the digits stay at 1.85% of the slide height.
+3. Choose **Create close-up**. The larger digits occupy **5.97%** of the slide height and clear the target in **9 of 9 rows**. Open **Compare slides** and drag the divider to see both versions.
+4. Close the comparison and choose **Download close-up**. Add the PNG after the original slide so the audience keeps the context. Choose **Seat view** to inspect the result from the front, middle or back row.
+
+## Read the seat heatmap
+
+The [3D room](src/auditorium.ts) has nine rows with 14 illustrative seats per row. Each seat in a row uses the same screen distance. The [coverage calculation](src/heatmap.ts) uses your front, middle and back distances for rows 1, 5 and 9. It divides each of the two gaps into four equal steps. Every intermediate row is labeled **Estimated**.
+
+Green chairs and check marks mean the measured letter meets the size target. Coral chairs and dashes flag a shortfall. The sample goes from 56 to 126 modeled seats meeting the target. Only an audience test can tell you how many people actually read the code.
+
+- Select a seat, use the arrow buttons, or focus the numbered rows and press **↑**, **↓**, **Home** or **End**. The readout gives the selected distance and size target.
+- In the heatmap, **Create close-up** targets the back row. In the [seat view](media/rowproof.png), it targets the selected row. The same crop stays visible when you change seats. Choose **View original** to plan another crop.
+- If WebGL is unavailable, the interactive 2D map keeps the same calculations and controls. All slide processing stays in the browser.
 
 <details>
 <summary>See the before-and-after comparison</summary>
@@ -79,7 +89,7 @@ The full check runs unit tests, TypeScript, the production build, release file c
 | Command | What it checks |
 | --- | --- |
 | `npm run check:release` | Amplify configuration, expected public files, asset references and common credential patterns |
-| `npm run check:browser` | Chromium 3D rendering, comparison by mouse, touch and keyboard, PNG and CSV downloads, room links, mobile layout, privacy and fallback behavior |
+| `npm run check:browser` | Chromium 3D rendering, heatmap selection and coverage, comparison by mouse, touch and keyboard, PNG and CSV downloads, room links, mobile layout, privacy and fallback behavior |
 | `npm run check:compat` | Firefox and WebKit image import, room validation, keyboard controls and layout |
 | `npm run check:live -- https://rowproof.amplify.app` | Signed-out smoke test against the deployed app using the built-in sample |
 

@@ -20,7 +20,7 @@ export function SlideComparison({original, closeUp, before, after, target, row, 
     <div className="dialog-head">
       <div>
         <h2><Columns2/>Compare slides</h2>
-        <p>{row} row · {pct(target)} target text height</p>
+        <p>{row} · {pct(target)} target text height</p>
       </div>
       <button className="icon-btn" onClick={close} aria-label="Close comparison"><X/></button>
     </div>
